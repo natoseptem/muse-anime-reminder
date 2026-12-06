@@ -5,7 +5,7 @@ Usage:
     python3 score_candidates.py --candidates candidates.json --answers answers.json --top 10
     python3 score_candidates.py --candidates candidates.json --answers answers.json --format json
 
-answers.json maps question ids (q01_action ... q15_short_series) to
+answers.json maps question ids (see references/preference-questions.md) to
 "yes", "no" or "neutral". Missing ids count as "neutral".
 Scoring: yes adds +2 per matching AniList genre and +1 per matching tag,
 no subtracts the same, neutral adds nothing. Popularity is only a small
@@ -19,21 +19,26 @@ import math
 import sys
 
 # question id -> (genres, tags) in AniList vocabulary
+# v2 (2026-12-06): genre questions were consolidated (SF+fantasy merged,
+# sports+music merged) to make room for story, emotion, character and
+# production questions. Dropped v1 ids (q05_scifi, q06_fantasy, q07_mystery,
+# q09_sports, q10_music, q11_drama) in an old answers file are ignored.
 MAPPING = {
     "q01_action": (["Action"], ["Battle Royale", "Martial Arts", "Swordplay", "War"]),
+    "q16_otherworld": (["Sci-Fi", "Fantasy", "Mecha"], ["Isekai", "Space", "Magic", "Time Travel", "Cyberpunk", "Dragons"]),
     "q02_romance": (["Romance"], ["Love Triangle", "Marriage", "Unrequited Love"]),
     "q03_slice_of_life": (["Slice of Life"], ["Iyashikei", "Cute Girls Doing Cute Things", "Family Life"]),
     "q04_comedy": (["Comedy"], ["Parody", "Slapstick", "Satire"]),
-    "q05_scifi": (["Sci-Fi"], ["Mecha", "Space", "Time Travel", "Cyberpunk", "Aliens"]),
-    "q06_fantasy": (["Fantasy"], ["Isekai", "Magic", "Dragons", "Demons", "Gods"]),
-    "q07_mystery": (["Mystery", "Psychological", "Thriller"], ["Detective", "Conspiracy", "Amnesia"]),
-    "q08_horror": (["Horror"], ["Gore", "Ghost", "Monster Girl", "Survival", "Zombies", "Vampire"]),
-    "q09_sports": (["Sports"], ["Baseball", "Football", "Basketball", "Boxing", "Tennis"]),
-    "q10_music": (["Music"], ["Band", "Idol", "Dancing", "Singing"]),
-    "q11_drama": (["Drama"], ["Tragedy", "Coming of Age", "Family Life", "Death"]),
+    "q17_dedication": (["Sports", "Music"], ["Band", "Idol", "Baseball", "Football", "Boxing", "Dancing"]),
+    "q18_plot": (["Mystery", "Thriller"], ["Detective", "Conspiracy", "Amnesia"]),
+    "q19_emotional": (["Drama"], ["Tragedy", "Coming of Age", "Family Life", "Death"]),
     "q12_dark": (["Psychological"], ["War", "Gore", "Survival", "Tragedy", "Dystopian", "Death"]),
+    "q08_horror": (["Horror"], ["Gore", "Ghost", "Monster Girl", "Survival", "Zombies", "Vampire"]),
+    "q20_character": ([], ["Coming of Age", "Found Family", "Family Life"]),
     "q13_moe_cast": ([], ["Cute Girls Doing Cute Things", "Female Protagonist", "Maid", "School Girl"]),
-    # q14_original and q15_short_series are structural, handled separately below.
+    # q21_production, q14_original and q15_short_series are structural,
+    # handled separately below.
+    "q21_production": ([], []),
     "q14_original": ([], []),
     "q15_short_series": ([], []),
 }
@@ -77,6 +82,16 @@ def score_one(cand, answers):
             reasons.append(f"{eps} episodes (long run)")
     pop = cand.get("popularity") or 0
     score += min(math.log10(pop + 1) / 5.0, 1.0)  # small tiebreaker only
+    # Production quality: no genre or tag captures it, so a yes leans on the
+    # community score when one exists (pre-season it is often null, and then
+    # this question simply has no effect yet). A no disables that lean.
+    sign21 = SIGN.get(str(answers.get("q21_production", "neutral")).lower(), 0)
+    avg = cand.get("average_score")
+    if sign21 > 0 and avg:
+        bonus = max(min((avg - 60) / 20.0, 1.5), -1.5)
+        if bonus:
+            score += bonus
+            reasons.append(f"average score {avg} (production quality matters to this user)")
     return score, reasons
 
 

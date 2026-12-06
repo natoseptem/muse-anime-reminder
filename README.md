@@ -3,9 +3,9 @@
 An agent skill (for Muse and other agents that read `SKILL.md` skills) that:
 
 1. **Learns your taste once** — 15 questions, each answered *yes*, *no*, or
-   *neither* (好き / 苦手 / どちらでもない), covering action, romance, slice of
-   life, SF, fantasy, horror tolerance, dark themes, originals vs. sequels,
-   series length, and more.
+   *neither* (好き / 苦手 / どちらでもない), grouped by axis rather than genre
+   alone: world and genre, tone and feeling, story and characters, production
+   quality, and format (originals vs. sequels, series length).
 2. **Recommends ~10 anime before each season** — a few weeks before a season
    starts (e.g. late December for the Winter season), it fetches that season's
    lineup from the [AniList API](https://docs.anilist.co/), scores every show
