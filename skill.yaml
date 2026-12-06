@@ -1,0 +1,5 @@
+name: "anime_reminder"
+title: "Anime Season Reminder"
+description: "Learns a user's anime taste with 15 yes/no/neutral questions, recommends about 10 shows from the AniList API before each season, and reminds them from one week before the first broadcast of each show they pick."
+category: "Entertainment"
+include_in_prompt: true

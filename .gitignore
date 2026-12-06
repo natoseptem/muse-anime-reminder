@@ -1,0 +1,6 @@
+# User state and fetched data must never be committed (see SKILL.md)
+answers.json
+watchlist.json
+candidates.json
+anime-reminder/
+__pycache__/
