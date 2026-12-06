@@ -38,18 +38,13 @@ The exact genre and tag mapping used for scoring lives in
 `scripts/score_candidates.py` (`MAPPING`). Keep this table and that mapping in
 sync when either changes.
 
-Before these questions, the agent has already asked which streaming services
-the user subscribes to and, with approval, drafted suggestions from their
-viewing history (see SKILL.md and `references/history-import.md`). When a
-suggestion exists for a question, show it with the question and let the user
-confirm or change it. The user's pick always wins.
-
-After the answers, also ask one short optional question, clearly marked as
-optional and not part of the 15. Record the answer in the same file, outside
+After the answers, also ask two short optional questions, clearly marked as
+optional and not part of the 15. Record the answers in the same file, outside
 the q01 to q15 keys:
 
 - `excluded`: genres or themes the user never wants recommended, even when a
   question above said yes. Treat these as hard filters, not score penalties.
-
-The saved `services` list is used only to annotate where a picked show can
-be watched in the user's country, never to change the ranking.
+- `services`: streaming services the user actually uses (for example dアニメ
+  ストア, Netflix, Amazon Prime Video, Disney+, U-NEXT, ABEMA). Use them only
+  to annotate where a picked show can be watched in the user's country, never
+  to change the ranking.

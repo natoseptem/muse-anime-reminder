@@ -2,14 +2,10 @@
 
 An agent skill (for Muse and other agents that read `SKILL.md` skills) that:
 
-1. **Learns your taste once** — first it asks which streaming services you
-   subscribe to (Prime Video, Netflix, dアニメストア, DMM TV, ABEMA, …) and,
-   only with your per-service approval, drafts a taste profile from your
-   viewing history or watchlist on those services. Then it asks 15 questions,
-   each answered *yes*, *no*, or *neither* (好き / 苦手 / どちらでもない),
-   with any history-based suggestion shown for you to confirm or change. The
-   questions cover action, romance, slice of life, SF, fantasy, horror
-   tolerance, dark themes, originals vs. sequels, series length, and more.
+1. **Learns your taste once** — 15 questions, each answered *yes*, *no*, or
+   *neither* (好き / 苦手 / どちらでもない), covering action, romance, slice of
+   life, SF, fantasy, horror tolerance, dark themes, originals vs. sequels,
+   series length, and more.
 2. **Recommends ~10 anime before each season** — a few weeks before a season
    starts (e.g. late December for the Winter season), it fetches that season's
    lineup from the [AniList API](https://docs.anilist.co/), scores every show
@@ -28,10 +24,8 @@ An agent skill (for Muse and other agents that read `SKILL.md` skills) that:
 | `skill.yaml` | Skill metadata (name, title, description, category) |
 | `references/preference-questions.md` | The 15 questions (EN + JA) and how answers map to AniList genres/tags |
 | `references/anilist-api.md` | AniList API notes: endpoint, seasons, fields, rate limits, fallbacks |
-| `references/history-import.md` | Learning taste from subscription viewing history: what each service exposes, consent and privacy rules, signal weights |
 | `scripts/anilist_season.py` | Fetches one season's lineup from AniList and flattens it to candidate JSON (stdlib only, no API key) |
 | `scripts/score_candidates.py` | Ranks candidates against your answers and prints picks with reasons |
-| `scripts/profile_from_history.py` | Turns AniList-matched viewing history into suggested answers for the 15 questions |
 | `examples/answers.example.json` | Example answers file |
 | `examples/watchlist.example.json` | Example watchlist state file |
 | `tests/fixtures/sample_response.json` | Synthetic AniList response for offline testing |
