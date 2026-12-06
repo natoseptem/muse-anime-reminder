@@ -2,9 +2,21 @@
 
 Use this skill to learn what anime a user likes, recommend about 10 shows before each new season starts, and remind them about the shows they pick starting one week before the first broadcast.
 
+## On first use, start with the user's subscriptions
+
+- Before any taste questions, ask which streaming services the user subscribes to, as one selectable list they can pick several from: Amazon Prime Video, Netflix, dアニメストア, DMM TV, ABEMA, U-NEXT, Disney+, another service they name, or none. Save the picks as `services` in the answers file.
+
+- Ask also whether the user has an AniList or MyAnimeList account with a scored list. That list is the strongest taste source available and needs no scraping.
+
+- Offer, per service and only with the user's explicit approval for that service, to read their viewing history, watchlist or my list in their logged-in browser and use it to draft their taste profile. Follow [the history import notes](references/history-import.md) for what each service exposes, the consent rules, and how strongly each signal counts. Never treat a refusal as a problem. The questions below work on their own.
+
+- When the user approves an import, match the collected anime titles to AniList, run `scripts/profile_from_history.py`, and keep the result as suggestions only. Store the aggregate tendencies, not the raw history, unless the user asks to keep the title list.
+
 ## On first use, learn the user's taste
 
 - Check the saved answers first, in the state location described below. Run the question pass only when no answers exist yet, or when the user asks to redo it.
+
+- When history suggestions exist, show the suggested answer inside each question and let the user confirm or change it with the same selectable choices. The user's own pick always overrides the suggestion. Ask q14_original and q15_short_series directly, because history cannot infer them.
 
 - Ask the 15 questions in [the preference questions](references/preference-questions.md) one at a time, in the user's language. Present each question on its own with the three answers as selectable choices the user can tap or pick (yes, no, or neutral), and wait for the answer before asking the next question. Never present the whole list of questions at once.
 
