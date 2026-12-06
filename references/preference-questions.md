@@ -1,8 +1,10 @@
 # Preference questions (ask once, on first use)
 
 Ask these 15 questions exactly once, when the skill is first used and no saved
-answers exist. Present them in the user's language, one at a time or as one
-numbered list, and let the user answer each with one of three choices only:
+answers exist. Ask them in the user's language, strictly one at a time: show
+one question with its three choices as selectable options, wait for the
+user's pick, record it, then ask the next question. Never show the whole list
+at once, and let the user answer each with one of three choices only:
 
 - `yes` (はい / 好き・見たい)
 - `no` (いいえ / 苦手・見たくない)

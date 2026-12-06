@@ -6,7 +6,7 @@ Use this skill to learn what anime a user likes, recommend about 10 shows before
 
 - Check the saved answers first, in the state location described below. Run the question pass only when no answers exist yet, or when the user asks to redo it.
 
-- Ask the 15 questions in [the preference questions](references/preference-questions.md), in the user's language, and accept only three answers for each one: yes, no, or neutral.
+- Ask the 15 questions in [the preference questions](references/preference-questions.md) one at a time, in the user's language. Present each question on its own with the three answers as selectable choices the user can tap or pick (yes, no, or neutral), and wait for the answer before asking the next question. Never present the whole list of questions at once.
 
 - Record a skipped question as neutral. Do not add follow-up questions to the pass, and do not recommend anything until the pass is done.
 
