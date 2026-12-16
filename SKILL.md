@@ -1,3 +1,10 @@
+---
+name: muse-anime-reminder
+description: Learns a user's anime taste with 15 yes/no/neutral questions, recommends about 10 shows from the AniList API before each anime season (Winter, Spring, Summer, Fall), and reminds them starting one week before the first broadcast of each show they pick. Use when a user wants seasonal anime recommendations, asks what to watch next season, or wants reminders for upcoming anime broadcasts.
+license: MIT
+compatibility: Needs persistent per-user storage for the answers and watchlist, internet access for the AniList API (no key required), and a scheduler or reminder feature for the seasonal pass and broadcast reminders. Python 3 (standard library only) runs the bundled scripts; without it, fetch and rank via the AniList API notes in references/ instead.
+---
+
 # Anime Season Reminder
 
 Use this skill to learn what anime a user likes, recommend about 10 shows before each new season starts, and remind them about the shows they pick starting one week before the first broadcast.
@@ -51,7 +58,7 @@ Use this skill to learn what anime a user likes, recommend about 10 shows before
 
 - Save every picked show to the watchlist with its AniList id, first broadcast date, and where that date came from.
 
-- For each picked show, set a reminder for 7 days before the first broadcast, at a time of day the user is usually awake in their timezone. In Muse, create it with `cron.add` as a one-time job. On another agent, use that agent's scheduler or reminder feature with the same timing.
+- For each picked show, set a reminder for 7 days before the first broadcast, at a time of day the user is usually awake in their timezone, using your scheduler or reminder feature (in Muse, a one-time `cron.add` job).
 
 - Add a second reminder on the day before the broadcast when the user wants one. Default to the one-week reminder alone when they have no stated preference.
 
@@ -71,17 +78,21 @@ Use this skill to learn what anime a user likes, recommend about 10 shows before
 
 ## Set up the season rhythm
 
-- After the first recommendation pass, set a recurring seasonal job that starts each pass on the calendar above, so the user does not have to ask each season. In Muse use `cron.add`. On another agent, use its equivalent recurring schedule.
+- After the first recommendation pass, set a recurring seasonal job that starts each pass on the calendar above, so the user does not have to ask each season, using your recurring schedule feature (in Muse, `cron.add`). If you have no scheduler, tell the user plainly that the seasonal pass and reminders need them to ask each time.
 
 - Make each seasonal job self-contained. Name the season to fetch, the state files to read, and the instruction to stay silent when a pass was already delivered for that season.
 
 - Never enter, buy or sign the user up for anything as part of this skill. The only outside calls are the AniList API and web searches.
 
-## Available connectors
+## Requirements
 
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+- Persistent per-user storage for `answers.json` and `watchlist.json`, kept outside this skill folder.
 
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with a custom connector, or build one.
+- Internet access for the AniList API (no key required) and, as a fallback, web search.
+
+- A scheduler or reminder feature for the seasonal pass and the broadcast reminders. Without one, run the pass when the user asks and say so plainly.
+
+- Python 3 (standard library only) to run the bundled scripts. Without it, follow `references/anilist-api.md` to fetch the lineup and rank it by the same mapping the scorer uses.
 
 ## Websites
 
