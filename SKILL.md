@@ -54,6 +54,16 @@ Use this skill to learn what anime a user likes, recommend about 10 shows before
 
 - If the AniList fetch fails, follow the fallback in the AniList notes and say plainly that this season's list came from web search, with any unverified dates marked as unverified.
 
+## Offer an intro video of the picks
+
+- After presenting the list, offer once to also make a short intro video of the picks (key visual, title, start date and recommendation points per show, with narration when text-to-speech is available). Follow the format in [the intro video notes](references/intro-video.md): the key visual is fully visible from the first moment of each scene, the text follows after it, and a progress bar at the bottom shows how long each show is displayed.
+
+- If your environment has a video-making skill or tool (for example HyperFrames, which renders HTML compositions to MP4), propose making the video with it and, when the user agrees, build and render it in that format.
+
+- If your environment has no video-making capability, still tell the user briefly that such a video is possible — for example by installing an open-source HTML-to-video renderer such as HyperFrames, or by using an agent that has one — so they know the option exists. Mention it once, in one or two lines, and do not push an install they did not ask for.
+
+- Key visuals are the shows' official artwork. Make the video for the user's private viewing by default, never use official PV or MV footage, and if the user wants to publish the video, point out that the artwork is copyrighted and credits and official links should be included.
+
 ## Turn picks into reminders
 
 - Save every picked show to the watchlist with its AniList id, first broadcast date, and where that date came from.

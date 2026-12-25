@@ -17,6 +17,14 @@ that read `SKILL.md` skills. It:
    tracks the first broadcast date and reminds you starting **one week
    before** it airs, rechecking the date as it approaches and moving the
    reminder if the date moves.
+4. **Optionally, an intro video of the picks** — after the list, the agent
+   offers to make a short video introducing each pick (official key visual
+   first, then title, start date and recommendation points, with a progress
+   bar per show and narration when text-to-speech is available). This needs
+   a video-making skill or tool in the agent's environment, such as
+   [HyperFrames](https://github.com/heygen-com/hyperframes); without one,
+   the agent still mentions that the option exists. The video is for private
+   viewing, since key visuals are copyrighted artwork.
 
 ## Install
 
@@ -46,6 +54,7 @@ still work when you ask.
 | `skill.yaml` | Muse skill metadata (name, title, description, category); other agents use the `SKILL.md` frontmatter and can ignore this file |
 | `references/preference-questions.md` | The 15 questions (EN + JA) and how answers map to AniList genres/tags |
 | `references/anilist-api.md` | AniList API notes: endpoint, seasons, fields, rate limits, fallbacks |
+| `references/intro-video.md` | Format for the optional intro video of the picks (key visual first, progress bar, narration, artwork rights) |
 | `scripts/anilist_season.py` | Fetches one season's lineup from AniList and flattens it to candidate JSON (stdlib only, no API key) |
 | `scripts/score_candidates.py` | Ranks candidates against your answers and prints picks with reasons |
 | `examples/answers.example.json` | Example answers file |
